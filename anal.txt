@@ -1,0 +1,3 @@
+Ks*lambertw(S0*exp((S0*Y - Xa*mu_max*t)/(Ks*Y))/Ks)
+Y*(S0 - Smcl + Ks*log(S0/Smcl))/(mu_max*t)
+Y*(S0 - Smcl + Ks*log(S0/Smcl))/(Xa*mu_max)

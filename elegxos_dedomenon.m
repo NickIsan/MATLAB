@@ -12,11 +12,18 @@ function [x, minima] = elegxos_dedomenon(keimeno, onoma_timis)
     minima = '';
     % Η str2double επιστρέφει NaN όταν το κείμενο δεν είναι αριθμός και
     % μιγαδικό αποτέλεσμα όταν το κείμενο μοιάζει με μιγαδικό (π.χ. 1+2i).
-    x = str2double(keimeno);
+    % Αν η γραμμή έχει "Ετικέτα: τιμή", κράτα μόνο το δεξί κομμάτι
+  parts = strsplit(keimeno, ':');
+    if numel(parts) == 2
+        line_num = strtrim(parts{2});
+    else
+        line_num = keimeno;
+    end
+    x = str2double(line_num);
     % Αλλιώς παίρνει το κείμενο και το μετατρέπει σε αριθμό που μπορεί να κάνει πράξεις το Octave
 
     % Ελέγχουμε 4 βασικά πράγματα για το x
-    if isnan(x) % Είναι αριθμός;
+    if ~isscalar(x) || isnan(x) % Είναι αριθμός;
         minima = sprintf('το %s δεν είναι αριθμός (βρέθηκε «%s»).', ...
                          onoma_timis, keimeno);
         x = NaN;

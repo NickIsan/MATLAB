@@ -1,4 +1,4 @@
-Συντάκτης: Τασσίδης Δαμιανός
+% Συντάκτης: Τασσίδης Δαμιανός
 
 % Τι κάνει η συνάρτηση:
 % Διαβάζει το αρχείο δεδομένων μία φορά και ελέγχει τα
@@ -18,6 +18,7 @@ function [ok, par, conc, tb] = diavasma_dedomenon(fid, onoma)
     xar_sxolio = '#'; % Πρέπει να διαγράψουμε τα σχόλια
 
     ok = false;  par = [];  conc = [];  tb = [];
+
     timi = zeros(1, nvalues);        % οι τιμές που διαβάστηκαν
     grammi_timis = zeros(1, nvalues);% σε ποια γραμμή του αρχείου βρέθηκε η καθεμία
     nfound = 0;                      % πόσες τιμές έχουμε βρει ως τώρα
@@ -27,17 +28,31 @@ function [ok, par, conc, tb] = diavasma_dedomenon(fid, onoma)
         grammi = fgetl(fid);         % διαβάζει γραμμή - στο τέλος αρχείου εμφανίζει -1
         if ~ischar(grammi)           % Για όταν διαβάζει το -1
           break;
-          end
-        endif
+          %end
+        end
         ngrammi = ngrammi + 1;
+
+      %{
+      if ngrammi == 1
+    if numel(grammi) >= 3 && isequal(double(grammi(1:3)), [239, 187, 191])
+        grammi = grammi(4:end);
+    elseif ~isempty(grammi) && double(grammi(1)) == 65279
+        grammi = grammi(2:end);
+    end
+     end
+     %}
 
         % Κόβουμε το σχόλιο (ό,τι ξεκινά από το #) και τα κενά γύρω-γύρω.
         thesi = strfind(grammi, xar_sxolio);  % Που βρίσκεται το #; Επιστρέφει πίνακα με όλες τις θέσεις
         if ~isempty(thesi)                    % Εάν υπάρχει #
             grammi = grammi(1:thesi(1)-1);    % Κρατάμε χαρακτήρες μέχρι το σχόλιο
         end
+
         grammi = strtrim(grammi);             % Κόβει κενά στην αρχή και τέλος γραμμής
-        if isempty(grammi), continue; end     % κενή γραμμή: αγνοείται
+        if isempty(grammi)
+          continue;
+        end     % κενή γραμμή: αγνοείται
+
 
         if nfound == nvalues                  % Αν έχουμε ήδη βρει 7 τιμές
             fprintf(['Λάθος στο αρχείο %s, γραμμή %d: υπάρχουν περισσότερα ' ...
